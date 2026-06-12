@@ -1,0 +1,44 @@
+{
+  "skill_name": "jira-to-gherkin",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "I have a ticket saved locally at evals/files/PROJ-101.md — generate Gherkin test cases from it and write them to tests/features/. Use the ticket key PROJ-101 for traceability.",
+      "expected_output": "A .feature file with 4 scenarios matching the 4 AC items (excluding out-of-scope items), valid Gherkin structure, and validation passing.",
+      "files": ["evals/files/PROJ-101.md"],
+      "expectations": [
+        "A .feature file exists under tests/features/ referencing PROJ-101",
+        "Exactly 4 Scenario blocks are written (matching the 4 AC items, excluding out-of-scope)",
+        "validate_feature.py passes on the generated file(s)",
+        "No scenario covers out-of-scope items (social login or admin reset)",
+        "Scenario titles or Feature title include PROJ-101 for traceability"
+      ]
+    },
+    {
+      "id": 1,
+      "prompt": "Convert the guest checkout story in evals/files/SHOP-204.md into Gherkin scenarios. Put the output in tests/features/. Include a Scenario Outline for the email validation table in the ticket.",
+      "expected_output": "Feature file(s) with scenarios A/B/C plus a Scenario Outline for email validation examples; no scenarios for out-of-scope SHOP-205 payment integration.",
+      "files": ["evals/files/SHOP-204.md"],
+      "expectations": [
+        "At least one .feature file exists under tests/features/ for SHOP-204",
+        "Scenarios A, B, and C from the ticket are each represented as separate Scenario blocks",
+        "A Scenario Outline with Examples covers the three email validation rows from the ticket table",
+        "No scenario tests SHOP-205 payment provider integration details",
+        "validate_feature.py passes on generated file(s)"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Write BDD test cases from the bug ticket in evals/files/BUG-88.md. Save to tests/features/BUG-88__mobile_login.feature — one scenario per AC item.",
+      "expected_output": "Single feature file with exactly 4 scenarios for the 4 fix-verification AC items, following Gherkin quality rules.",
+      "files": ["evals/files/BUG-88.md"],
+      "expectations": [
+        "File tests/features/BUG-88__mobile_login.feature exists",
+        "Exactly 4 Scenario blocks match the 4 fix-verification AC items",
+        "validate_feature.py passes on BUG-88__mobile_login.feature",
+        "Scenarios cover autofill enablement, manual entry, valid login redirect, and invalid login error",
+        "No multiple When steps in any scenario"
+      ]
+    }
+  ]
+}
